@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Reading Journal</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- Навигация -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            📚 Smart Reading Journal
+        </a>
+
+        <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="Открыть навигацию"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto" id="navigation">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="dashboard">
+                        Главная
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="library">
+                        Моя библиотека
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="search">
+                        Найти книгу
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="goals">
+                        Мои цели
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="statistics">
+                        Статистика
+                    </a>
+                </li>
+            </ul>
+
+            <div class="ms-lg-3 mt-2 mt-lg-0" id="authButtons">
+                <button class="btn btn-light btn-sm" onclick="showAuth('login')">
+                    Войти
+                </button>
+
+                <button class="btn btn-outline-light btn-sm"
+                        onclick="showAuth('register')">
+                    Регистрация
+                </button>
+            </div>
+
+            <button
+                class="btn btn-outline-light btn-sm ms-lg-3 mt-2 mt-lg-0 d-none"
+                id="logoutButton"
+                onclick="logout()"
+            >
+                Выйти
+            </button>
+        </div>
+    </div>
+</nav>
+
+
+<main class="container py-4">
+
+    <div id="message"></div>
+
+    <!-- Авторизация -->
+    <section id="authSection" class="section d-none">
+        <div class="form-card mx-auto">
+            <h2 id="authTitle">Вход</h2>
+
+            <form id="authForm">
+                <div id="usernameGroup" class="mb-3 d-none">
+                    <label class="form-label">Имя пользователя</label>
+                    <input
+                        type="text"
+                        id="username"
+                        class="form-control"
+                        minlength="3"
+                        maxlength="50"
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Логин</label>
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+                <div id="emailGroup" class="mb-3 d-none">
+                    <label class="form-label">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        class="form-control"
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Пароль</label>
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-control"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">
+                    Продолжить
+                </button>
+            </form>
+
+            <button
+                class="btn btn-link mt-2"
+                onclick="showSection('dashboard')"
+            >
+                Вернуться на главную
+            </button>
+        </div>
+    </section>
+
+
+    <!-- Главная -->
+    <section id="dashboard" class="section">
+        <div class="hero-section mb-4">
+            <h1>Твой личный читательский дневник 📖</h1>
+            <p>
+                Следи за прогрессом, сохраняй любимые цитаты
+                и достигай своих читательских целей.
+            </p>
+
+            <button
+                class="btn btn-light"
+                onclick="showSection('library')"
+            >
+                Открыть библиотеку
+            </button>
+        </div>
+
+        <h3 class="mb-3">Мои достижения</h3>
+
+        <div class="row g-3" id="summaryCards">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Всего книг</h6>
+                    <h2 id="totalBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Прочитано</h6>
+                    <h2 id="completedBooks">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Прочитано страниц</h6>
+                    <h2 id="totalPages">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Время чтения</h6>
+                    <h2 id="totalMinutes">0</h2>
+                    <small>минут</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card mt-4">
+            <h4>Недавние книги</h4>
+            <div id="recentBooks">
+                <p class="text-muted">Войдите, чтобы увидеть свою библиотеку.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Библиотека -->
+    <section id="library" class="section d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Моя библиотека 📚</h2>
+
+            <button class="btn btn-primary" onclick="showAddBookForm()">
+                + Добавить книгу
+            </button>
+        </div>
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-8">
+                <input
+                    type="text"
+                    id="librarySearch"
+                    class="form-control"
+                    placeholder="Поиск по названию или автору"
+                >
+            </div>
+
+            <div class="col-md-4">
+                <select id="statusFilter" class="form-select">
+                    <option value="">Все книги</option>
+                    <option value="want_to_read">Хочу прочитать</option>
+                    <option value="reading">Читаю</option>
+                    <option value="read">Прочитано</option>
+                    <option value="paused">На паузе</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="addBookForm" class="content-card mb-4 d-none">
+            <h4>Добавить книгу</h4>
+
+            <form id="bookForm">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Название</label>
+                        <input id="bookTitle" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Автор</label>
+                        <input id="bookAuthor" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Жанр</label>
+                        <input id="bookGenre" class="form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Количество страниц</label>
+                        <input id="bookPages" type="number" min="1"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Год издания</label>
+                        <input id="bookYear" type="number"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Статус</label>
+                        <select id="bookStatus" class="form-select">
+                            <option value="want_to_read">Хочу прочитать</option>
+                            <option value="reading">Читаю</option>
+                            <option value="read">Прочитано</option>
+                            <option value="paused">На паузе</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-3" type="submit">
+                    Сохранить книгу
+                </button>
+
+                <button class="btn btn-secondary mt-3"
+                        type="button"
+                        onclick="hideAddBookForm()">
+                    Отмена
+                </button>
+            </form>
+        </div>
+
+        <div class="row g-3" id="bookList"></div>
+    </section>
+
+
+    <!-- Поиск книг -->
+    <section id="search" class="section d-none">
+        <h2 class="mb-3">Поиск книг 🔎</h2>
+
+        <div class="content-card">
+            <form id="externalSearchForm">
+                <div class="row g-2">
+                    <div class="col-md-5">
+                        <input
+                            id="externalTitle"
+                            class="form-control"
+                            placeholder="Название книги"
+                        >
+                    </div>
+
+                    <div class="col-md-5">
+                        <input
+                            id="externalAuthor"
+                            class="form-control"
+                            placeholder="Автор"
+                        >
+                    </div>
+
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100">
+                            Найти
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="row g-3 mt-2" id="externalResults"></div>
+    </section>
+
+
+    <!-- Цели -->
+    <section id="goals" class="section d-none">
+        <h2 class="mb-3">Мои читательские цели 🎯</h2>
+
+        <div class="content-card mb-4">
+            <h4>Новая цель</h4>
+
+            <form id="goalForm">
+                <div class="mb-3">
+                    <label class="form-label">Название цели</label>
+                    <input id="goalTitle" class="form-control"
+                           value="Моя читательская цель" required>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Книг прочитать</label>
+                        <input id="goalBooks" type="number" min="0"
+                               class="form-control" value="0">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Страниц прочитать</label>
+                        <input id="goalPages" type="number" min="0"
+                               class="form-control" value="100">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Начало</label>
+                        <input id="goalStart" type="date"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Окончание</label>
+                        <input id="goalEnd" type="date"
+                               class="form-control" required>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-3">
+                    Создать цель
+                </button>
+            </form>
+        </div>
+
+        <div id="goalList" class="row g-3"></div>
+    </section>
+
+
+    <!-- Статистика -->
+    <section id="statistics" class="section d-none">
+        <h2 class="mb-3">Моя статистика 📊</h2>
+
+        <div class="content-card">
+            <div id="statisticsContent">
+                <p>Войдите, чтобы посмотреть статистику.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="footer text-center py-4">
+    <p>© 2026 Smart Reading Journal</p>
+    <p>Твоя история начинается с одной страницы ❤️</p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>

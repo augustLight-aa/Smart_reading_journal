@@ -1,0 +1,381 @@
+
+:root {
+    --main-color: #7B2937;
+    --main-dark: #571C27;
+    --background: #F1E8D8;
+    --card-background: #FFF9F0;
+    --text-color: #302B29;
+    --accent-color: #C49A72;
+    --sage-color: #A9AA93;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-color);
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+}
+
+.custom-navbar {
+    background-color: var(--main-dark);
+}
+
+.navbar-brand {
+    letter-spacing: 0.4px;
+    color: #F1E8D8 !important;
+}
+
+.nav-link {
+    color: #F1E8D8 !important;
+    margin-left: 8px;
+}
+
+.nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        #7B2937,
+        #793D35
+    );
+    color: #F1E8D8;
+    padding: 45px;
+    border-radius: 18px;
+}
+
+.hero-section h1 {
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero-section p {
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.stat-card {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(48, 43, 41, 0.08);
+    border-bottom: 4px solid var(--accent-color);
+}
+
+.stat-card h6 {
+    color: #786C63;
+}
+
+.stat-card h2 {
+    color: var(--main-color);
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.content-card,
+.form-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(48, 43, 41, 0.08);
+}
+
+.form-card {
+    max-width: 480px;
+}
+
+.form-card h2 {
+    margin-bottom: 25px;
+    color: var(--main-color);
+}
+
+.btn-primary {
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--main-dark);
+    border-color: var(--main-dark);
+}
+
+.btn-outline-danger {
+    color: var(--main-color);
+    border-color: var(--main-color);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--main-color);
+    color: #fff;
+}
+
+.book-card {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    padding: 18px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(48, 43, 41, 0.08);
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+}
+
+.book-cover {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    background-color: #EEE0CB;
+    border-radius: 8px;
+}
+
+.book-placeholder {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #A9AA93;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 45px;
+}
+
+.progress {
+    height: 10px;
+    background-color: #E5D9C8;
+}
+
+.progress-bar {
+    background-color: var(--main-color);
+}
+
+.section h2 {
+    color: var(--main-color);
+    font-weight: 700;
+}
+
+.footer {
+    background-color: #302B29;
+    color: #F1E8D8;
+    margin-top: 50px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #786C63;
+    padding: 35px;
+}
+
+.goal-card {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(48, 43, 41, 0.08);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 0.2rem rgba(123, 41, 55, 0.15);
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 25px;
+    }
+
+    .hero-section h1 {
+        font-size: 26px;
+    }
+
+    .content-card {
+        padding: 17px;
+    }
+}
+
+
+/* ------------------------------
+   Страница статистики
+------------------------------ */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.statistics-card {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(48, 43, 41, 0.08);
+    border-left: 4px solid var(--accent-color);
+}
+
+.statistics-card h6 {
+    color: #786C63;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.statistics-card .stat-number {
+    color: var(--main-color);
+    font-size: 29px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.statistics-card .stat-description {
+    color: #786C63;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+.statistics-panel {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(48, 43, 41, 0.08);
+}
+
+.statistics-panel h4 {
+    color: var(--main-color);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Распределение книг и жанры */
+
+.statistics-row {
+    margin-bottom: 17px;
+}
+
+.statistics-row:last-child {
+    margin-bottom: 0;
+}
+
+.statistics-row-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.statistics-row-header span:last-child {
+    font-weight: bold;
+    color: var(--main-color);
+}
+
+.statistics-track {
+    height: 12px;
+    background-color: #E5D9C8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.statistics-fill {
+    height: 100%;
+    background-color: var(--main-color);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.statistics-fill.sage {
+    background-color: var(--sage-color);
+}
+
+.statistics-fill.accent {
+    background-color: var(--accent-color);
+}
+
+/* Активность по месяцам */
+
+.activity-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 10px;
+    min-height: 220px;
+    padding: 15px 5px 0;
+    border-bottom: 1px solid #D9CBB8;
+}
+
+.activity-column {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 200px;
+}
+
+.activity-value {
+    font-size: 11px;
+    color: #786C63;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.activity-bar {
+    width: 65%;
+    max-width: 42px;
+    min-height: 3px;
+    background-color: var(--main-color);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+}
+
+.activity-month {
+    font-size: 11px;
+    color: #786C63;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.statistics-empty {
+    color: #786C63;
+    text-align: center;
+    padding: 20px 10px;
+}
+
+@media (max-width: 576px) {
+    .statistics-panel {
+        padding: 17px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .statistics-card {
+        padding: 15px;
+    }
+
+    .statistics-card .stat-number {
+        font-size: 24px;
+    }
+
+    .activity-chart {
+        gap: 4px;
+    }
+
+    .activity-value,
+    .activity-month {
+        font-size: 9px;
+    }
+
+    .activity-bar {
+        width: 75%;
+    }
+}
+
